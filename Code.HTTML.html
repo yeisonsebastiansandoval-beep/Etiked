@@ -1,0 +1,108 @@
+<!doctype html>  
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generador de códigos de barras</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <h1>Generador de códigos de barras</h1>
+      <div class="small">Exporta PNG / SVG / TXT con campos personalizados — Todo en el navegador</div>
+    </header>
+
+    <main class="layout">
+      <aside class="card controlsCard">
+        <label>Valor del código de barras</label>
+        <input id="barcodeValue" type="text" value="123456789012" />
+
+        <label>Formato</label>
+        <select id="barcodeFormat">
+          <option>CODE128</option>
+          <option>EAN13</option>
+          <option>EAN8</option>
+          <option>UPC</option>
+          <option>ITF14</option>
+          <option>CODE39</option>
+        </select>
+
+        <div class="row">
+          <div>
+            <label>Ancho (px por barra)</label>
+            <input id="barcodeWidth" type="number" value="2" min="1" />
+          </div>
+          <div>
+            <label>Altura (px)</label>
+            <input id="barcodeHeight" type="number" value="80" min="10" />
+          </div>
+        </div>
+
+        <label>Texto debajo del código (opcional)</label>
+        <input id="barcodeText" type="text" placeholder="Nombre, descripción, lote..." />
+
+        <div class="actions">
+          <button id="generateBtn" class="primary">Generar</button>
+          <button id="downloadPNG" class="primary">Descargar PNG</button>
+          <button id="downloadSVG" class="primary">Descargar SVG</button>
+          <button id="downloadTXT" class="primary">Generar TXT</button>
+        </div>
+
+        <hr />
+
+        <label>Códigos guardados</label>
+        <select id="savedCodesSelect"></select>
+        <div class="actions">
+          <button id="autoFillBtn" class="primary">Autorrellenar</button>
+          <button id="deleteCodeBtn" class="danger">Borrar seleccionado</button>
+        </div>
+
+        <hr />
+
+        <label>Agregar casillas personalizables</label>
+        <div id="fields" class="fieldsList"></div>
+        <div class="addFieldRow">
+          <input id="newFieldLabel" placeholder="Etiqueta (ej. Precio)" />
+          <input id="newFieldValue" placeholder="Valor por defecto" />
+          <button id="addFieldBtn" class="smallBtn">Agregar</button>
+        </div>
+      </aside>
+
+      <section class="card previewCard">
+        <div id="previewWrap">
+          <div id="barcodePreview" class="previewBox">
+            <!-- JsBarcode generará el SVG aquí -->
+            <svg id="barcodeSVG" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="previewInfo">
+            <div class="small">Previsualización y campos</div>
+            <div id="fieldsPreview" style="margin-top:8px"></div>
+          </div>
+        </div>
+
+        <!-- Escáner aquí debajo -->
+        <section class="scanner" style="margin-top:20px">
+          <div class="small">Escanear código con la cámara</div>
+          <div class="navRow">
+            <button id="startScanner" class="primary">📷 Iniciar escáner</button>
+            <button id="stopScanner" class="secondary">✖ Detener escáner</button>
+          </div>
+          <div id="scannerContainer"></div>
+          <div id="scanResult" class="small" style="margin-top:8px;color:#333;"></div>
+        </section>
+
+        <!-- Canvas oculto para generar PNG -->
+        <canvas id="hiddenCanvas" style="display:none"></canvas>
+      </section>
+    </main>
+
+    <footer class="footer small">Hecho con JsBarcode y QuaggaJS — Funciona sin servidor</footer>
+  </div>
+
+  <!-- Librerías -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
